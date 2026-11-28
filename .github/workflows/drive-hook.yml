@@ -15,13 +15,13 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: dl
 
-      - name: Unzip and verify
+      - name: Verify the hook file
         id: verify
         run: |
           cd dl
-          unzip -o *.zip
           ls -la
           FF=$(ls *.mp4 | head -1)
+          echo "hook file: $FF"
           echo "file=$FF" >> "$GITHUB_OUTPUT"
           ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,nb_read_frames -show_entries format=duration -of default=noprint_wrappers=1 "$FF"
           MEASURE=$(ffmpeg -i "$FF" -af loudnorm=print_format=json -f null - 2>&1 | tail -n 12)
