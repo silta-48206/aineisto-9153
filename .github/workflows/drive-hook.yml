@@ -15,6 +15,12 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: dl
 
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffprobe -version | head -1
+
       - name: Verify the hook file
         id: verify
         run: |
