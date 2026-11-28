@@ -242,7 +242,7 @@ jobs:
           for key in hook p1 p2 p3 p4 p5 p6 p7 p8 p9 p10; do
             if [ "$key" = "hook" ]; then pat="beatenhook-render"; else pat="beatenpart${key#p}-render"; fi
             mkdir -p sec/$key
-            find arts -path "*${pat}*" -name 'seg-*.mp4' | sort > sec/$key/list-raw.txt
+            find "$PWD/arts" -path "*${pat}*" -name 'seg-*.mp4' | sort > sec/$key/list-raw.txt
             wc -l sec/$key/list-raw.txt
             sed "s/^/file '/; s/$/'/" sec/$key/list-raw.txt > sec/$key/list.txt
             ffmpeg -y -f concat -safe 0 -i sec/$key/list.txt -c copy sec/$key.mp4
