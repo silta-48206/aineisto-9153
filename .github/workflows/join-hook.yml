@@ -16,10 +16,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg unzip
 
-      - name: Download render segment artifacts (same repo, earlier runs)
+      - name: Download render1 segments
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: 15275630283,15275426237,15274858348
+          name: beatenhook-render1-segments
+          run-id: 46173753399
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts
+
+      - name: Download render2 segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenhook-render2-segments
+          run-id: 46173756630
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts
+
+      - name: Download render3 segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenhook-render3-segments
+          run-id: 46173759795
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: arts
 
