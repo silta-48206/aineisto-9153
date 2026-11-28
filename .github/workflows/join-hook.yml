@@ -54,7 +54,7 @@ jobs:
           echo "mix: $MIX"
           ffmpeg -i "$MIX" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2> measure.log || true
           tail -14 measure.log
-          LN=$(python3 -c "import sys, json; data = sys.stdin.read(); d = json.loads(data[data.rfind(chr(10) + '{'):]); print('loudnorm=I=-14:TP=-1:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true' % (d['input_i'], d['input_tp'], d['input_lra'], d['input_thresh'], d['target_offset']))" < measure.log)
+          LN=$(python3 -c "import sys, json; data = sys.stdin.read(); i = data.rfind('[Parsed_loudnorm'); j = data.find('{', i); d = json.JSONDecoder().raw_decode(data[j:])[0]; print('loudnorm=I=-14:TP=-1:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true' % (d['input_i'], d['input_tp'], d['input_lra'], d['input_thresh'], d['target_offset']))" < measure.log)
           echo "pass2 filter: $LN"
           ffmpeg -y -i video-only.mp4 -i "$MIX" -c:v copy -af "$LN" -c:a aac -b:a 256k -ar 48000 beaten-hook-final.mp4
           ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 beaten-hook-final.mp4
