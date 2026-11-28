@@ -52,7 +52,7 @@ jobs:
           ffmpeg -y -f concat -safe 0 -i list.txt -c copy video-only.mp4
           MIX=$(find arts -name 'beaten-hook-mix.wav' | head -1)
           echo "mix: $MIX"
-          ffmpeg -y -i video-only.mp4 -i "$MIX" -c:v copy -c:a aac -b:a 256k beaten-hook-final.mp4
+          ffmpeg -y -i video-only.mp4 -i "$MIX" -c:v copy -af loudnorm=I=-14:TP=-1:LRA=11 -c:a aac -b:a 256k -ar 48000 beaten-hook-final.mp4
           ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 beaten-hook-final.mp4
 
       - name: Measure loudness
