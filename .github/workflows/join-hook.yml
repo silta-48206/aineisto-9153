@@ -58,6 +58,16 @@ jobs:
           echo "pass2 filter: $LN"
           ffmpeg -y -i video-only.mp4 -i "$MIX" -c:v copy -af "$LN" -c:a aac -b:a 256k -ar 48000 beaten-hook-final.mp4
           ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 beaten-hook-final.mp4
+          FIN_I=$(ffmpeg -i beaten-hook-final.mp4 -af loudnorm=print_format=json -f null - 2>&1 | python3 -c "import sys, json; data = sys.stdin.read(); i = data.rfind('[Parsed_loudnorm'); j = data.find('{', i); d = json.JSONDecoder().raw_decode(data[j:])[0]; print(d['input_i'])")
+          echo "final before correction: $FIN_I LUFS"
+          GAIN=$(python3 -c "print(round(-14.0 - float('$FIN_I'), 2))")
+          echo "gain correction: $GAIN dB"
+          NEED=$(python3 -c "print(1 if abs(float('$GAIN')) > 0.2 else 0)")
+          if [ "$NEED" = "1" ]; then
+            ffmpeg -y -i beaten-hook-final.mp4 -c:v copy -af "volume=${GAIN}dB,alimiter=limit=0.89" -c:a aac -b:a 256k -ar 48000 beaten-hook-corrected.mp4
+            mv beaten-hook-corrected.mp4 beaten-hook-final.mp4
+            echo "corrected file in place"
+          fi
 
       - name: Measure loudness
         run: |
