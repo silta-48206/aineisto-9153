@@ -1,0 +1,319 @@
+name: join-film-swap
+
+# Photo-swap re-join: identical xfade video join as join-film.yml, but the
+# audio is the shipped v3 final audio taken bit-exact (stream copy) from the
+# beatenfilm-final-v3 artifact. Parts 3, 5, 6, 7, 9, 10 use NEW segment runs
+# (photo pop-ups swapped); hook + parts 1, 2, 4, 8 reuse last night's runs.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg unzip
+
+      - name: Download beatenhook-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenhook-render1-segments
+          run-id: 46173753399
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenhook-render1-segments
+      - name: Download beatenhook-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenhook-render2-segments
+          run-id: 46173756630
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenhook-render2-segments
+      - name: Download beatenhook-render3-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenhook-render3-segments
+          run-id: 46173759795
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenhook-render3-segments
+      - name: Download beatenpart1-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart1-render1-segments
+          run-id: 46194525377
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart1-render1-segments
+      - name: Download beatenpart1-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart1-render2-segments
+          run-id: 46194530721
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart1-render2-segments
+      - name: Download beatenpart2-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart2-render1-segments
+          run-id: 46195205343
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart2-render1-segments
+      - name: Download beatenpart2-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart2-render2-segments
+          run-id: 46195210476
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart2-render2-segments
+      - name: Download beatenpart2-render3-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart2-render3-segments
+          run-id: 46195216322
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart2-render3-segments
+      - name: Download beatenpart3-render1-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart3-render1-segments
+          run-id: 46244384454
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart3-render1-segments
+      - name: Download beatenpart3-render2-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart3-render2-segments
+          run-id: 46244389341
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart3-render2-segments
+      - name: Download beatenpart3-render3-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart3-render3-segments
+          run-id: 46244393964
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart3-render3-segments
+      - name: Download beatenpart4-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart4-render1-segments
+          run-id: 46195337898
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart4-render1-segments
+      - name: Download beatenpart4-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart4-render2-segments
+          run-id: 46195343683
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart4-render2-segments
+      - name: Download beatenpart4-render3-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart4-render3-segments
+          run-id: 46195349368
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart4-render3-segments
+      - name: Download beatenpart5-render1-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart5-render1-segments
+          run-id: 46244399385
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart5-render1-segments
+      - name: Download beatenpart5-render2-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart5-render2-segments
+          run-id: 46244404673
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart5-render2-segments
+      - name: Download beatenpart5-render3-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart5-render3-segments
+          run-id: 46244409791
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart5-render3-segments
+      - name: Download beatenpart6-render1-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart6-render1-segments
+          run-id: 46244414902
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart6-render1-segments
+      - name: Download beatenpart6-render2-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart6-render2-segments
+          run-id: 46244420325
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart6-render2-segments
+      - name: Download beatenpart6-render3-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart6-render3-segments
+          run-id: 46244425213
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart6-render3-segments
+      - name: Download beatenpart7-render1-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart7-render1-segments
+          run-id: 46244433096
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart7-render1-segments
+      - name: Download beatenpart7-render2-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart7-render2-segments
+          run-id: 46244438266
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart7-render2-segments
+      - name: Download beatenpart7-render3-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart7-render3-segments
+          run-id: 46244443663
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart7-render3-segments
+      - name: Download beatenpart8-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart8-render1-segments
+          run-id: 46195498849
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart8-render1-segments
+      - name: Download beatenpart8-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart8-render2-segments
+          run-id: 46195504425
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart8-render2-segments
+      - name: Download beatenpart9-render1-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart9-render1-segments
+          run-id: 46244448170
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart9-render1-segments
+      - name: Download beatenpart9-render2-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart9-render2-segments
+          run-id: 46244452566
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart9-render2-segments
+      - name: Download beatenpart9-render3-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart9-render3-segments
+          run-id: 46244457400
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart9-render3-segments
+      - name: Download beatenpart10-render1-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart10-render1-segments
+          run-id: 46244462795
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart10-render1-segments
+      - name: Download beatenpart10-render2-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart10-render2-segments
+          run-id: 46244468212
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart10-render2-segments
+      - name: Download beatenpart10-render3-segments (NEW)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenpart10-render3-segments
+          run-id: 46244473965
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/beatenpart10-render3-segments
+
+      - name: Download v3 final film (audio source, bit-exact)
+        uses: actions/download-artifact@v4
+        with:
+          name: beatenfilm-final-v3
+          run-id: 46203525632
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: v3src
+
+      - name: Assemble sections
+        run: |
+          set -e
+          mkdir -p sec
+          for key in hook p1 p2 p3 p4 p5 p6 p7 p8 p9 p10; do
+            if [ "$key" = "hook" ]; then pat="beatenhook-render"; else pat="beatenpart${key#p}-render"; fi
+            mkdir -p sec/$key
+            find "$PWD/arts" -path "*${pat}*" -name 'seg-*.mp4' | sort > sec/$key/list-raw.txt
+            wc -l sec/$key/list-raw.txt
+            sed "s/^/file '/; s/$/'/" sec/$key/list-raw.txt > sec/$key/list.txt
+            ffmpeg -y -f concat -safe 0 -i sec/$key/list.txt -c copy sec/$key.mp4
+          done
+          ls -la sec
+          ls -la v3src
+
+      - name: Join video with crossfades (identical chain, video only)
+        run: |
+          set -e
+          INS=""
+          for key in hook p1 p2 p3 p4 p5 p6 p7 p8 p9 p10; do INS="$INS -i sec/$key.mp4"; done
+          ffmpeg -y $INS -filter_complex "[0:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v0];[1:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v1];[2:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v2];[3:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v3];[4:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v4];[5:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v5];[6:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v6];[7:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v7];[8:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v8];[9:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v9];[10:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v10];[v0][v1]xfade=transition=fade:duration=0.5:offset=146.8[x1];[x1][v2]xfade=transition=fade:duration=0.5:offset=224.36[x2];[x2][v3]xfade=transition=fade:duration=0.5:offset=362.3[x3];[x3][v4]xfade=transition=fade:duration=0.5:offset=547.16[x4];[x4][v5]xfade=transition=fade:duration=0.5:offset=699.18[x5];[x5][v6]xfade=transition=fade:duration=0.5:offset=844.5[x6];[x6][v7]xfade=transition=fade:duration=0.5:offset=975.48[x7];[x7][v8]xfade=transition=fade:duration=0.5:offset=1135.98[x8];[x8][v9]xfade=transition=fade:duration=0.5:offset=1255.82[x9];[x9][v10]xfade=transition=fade:duration=0.5:offset=1403.38[x10]" -map "[x10]" -c:v libx264 -preset fast -crf 17 beaten-film-video.mp4
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 beaten-film-video.mp4
+
+      - name: Mux shipped v3 audio (stream copy, untouched)
+        run: |
+          set -e
+          ffmpeg -y -i beaten-film-video.mp4 -i v3src/beaten-film-final.mp4 -map 0:v:0 -map 1:a:0 -c copy beaten-film-final.mp4
+          echo "== FINAL MEASUREMENT =="
+          ffmpeg -i beaten-film-final.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -14
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 beaten-film-final.mp4
+
+      - name: Extract swap verification stills
+        run: |
+          set -e
+          mkdir -p swap-stills
+          for spec in "369.4 p3-morgan" "748.4 p5-george-vi" "854.4 p6-montgomery-card" "918.8 p6-montgomery-pop" "1029.9 p7-tedder" "1279.0 p9-tedder" "1281.2 p9-both" "1424.3 p10-montgomery" "1479.8 p10-morgan" "1483.6 p10-tedder" "1496.0 p10-montgomery2"; do
+            set -- $spec
+            ffmpeg -y -ss "$1" -i beaten-film-final.mp4 -frames:v 1 "swap-stills/$2.jpg"
+          done
+          ls -la swap-stills
+
+      - name: Upload final film (swap)
+        uses: actions/upload-artifact@v4
+        with:
+          name: beatenfilm-final-swap
+          path: beaten-film-final.mp4
+          retention-days: 14
+
+      - name: Upload swap stills
+        uses: actions/upload-artifact@v4
+        with:
+          name: beatenfilm-swap-stills
+          path: swap-stills/
+          retention-days: 14
+
+      - name: Upload to Drive (replace)
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          set -e
+          curl -sSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o rclone.zip
+          unzip -q rclone.zip
+          RCLONE_BIN=$(find . -name rclone -type f | head -1)
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          "$RCLONE_BIN" copyto beaten-film-final.mp4 "gdrive:Beaten by Arithmetic - Full Film.mp4" --drive-chunk-size 64M --progress
+          LINK=$("$RCLONE_BIN" link "gdrive:Beaten by Arithmetic - Full Film.mp4")
+          echo "DRIVE_LINK=$LINK"
+          echo "## Beaten by Arithmetic - Full Film (photo swap)" >> $GITHUB_STEP_SUMMARY
+          echo "Drive: $LINK" >> $GITHUB_STEP_SUMMARY
