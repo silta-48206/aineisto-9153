@@ -2,16 +2,16 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=1d61c58e7f6ff22f2c77e575bc60e0a0351ff07b6826409af946c75b9e348b42
-archive_size=51280353
+archive_sha256=3a24a2f34e79cf93437bbbdf90b26deba2ca6e6088728fb25ac023198f26a270
+archive_size=46182686
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=cf59834c7df8dce753e80def039f539f5e947ffbe930ddbb302bd05fcb890abe
+encrypted_sha256=6bb1bbcf3e060bc5580ad72a14ec37429a06322cd09d36df0609abd88c63d59c
 part_count=5
-created_utc=2026-11-29T23:17:30Z
-source_dir=doorpart4-payload
+created_utc=2026-11-29T22:43:53Z
+source_dir=doorpart5-payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=e93b479ed49eec39c6041e1ff5a582dc148b590c34c3b73a61416e461060c2be size=10485760
-payload.tar.gz.enc.part-001 sha256=b290e9dc0913180d73970c86a972028e6c1bcd28e67a36b1d1dd7fc587f69450 size=10485760
-payload.tar.gz.enc.part-002 sha256=3380c5fbb9c6245039d6f70065f72cd3d49d99ad86365793649f677de1e9e2e8 size=10485760
-payload.tar.gz.enc.part-003 sha256=576206cee480ab42c09a729176c57f5dabded228b3298984c70d8370839475f0 size=10485760
-payload.tar.gz.enc.part-004 sha256=2fe028a0a65cf53f7db48c48cbb6ce0e1f8a67e97598d0b3601aaf342a53b588 size=9337344
+payload.tar.gz.enc.part-000 sha256=d87edc02741f574edd08e23cc1cd8fc279b45d0f66903d061781ed30ed582a3a size=10485760
+payload.tar.gz.enc.part-001 sha256=32e42eef11591c395e2014ec4c878927f728eb0204eb810b7587131142be1576 size=10485760
+payload.tar.gz.enc.part-002 sha256=48bea45830b747a3a83c0e903f7b33c2a31c1a682f2146315842fb2a0a249510 size=10485760
+payload.tar.gz.enc.part-003 sha256=0fd92f356e9bcc25648a7ed7e2e195da2aa332bc85e9eb8126032ae4769ac921 size=10485760
+payload.tar.gz.enc.part-004 sha256=da33b9e2753a20637ce95834981912a2c9e564a2bab5ef734f68dd9fc0877a49 size=4239664
