@@ -1,0 +1,17 @@
+name: quota-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Make a 1 MB file
+        run: dd if=/dev/zero of=probe.bin bs=1M count=1
+      - name: Upload artifact (quota test)
+        uses: actions/upload-artifact@v4
+        with:
+          name: quota-probe
+          path: probe.bin
