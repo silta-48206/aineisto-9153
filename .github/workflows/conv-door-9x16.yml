@@ -1,0 +1,48 @@
+name: conv-door-9x16
+# One-off (Shiraz's order 2026-11-30): convert The Man at the Door master to
+# 9:16 on the runner because the local host has an intermittent write block.
+# Source: his Drive file (sharing ON). Spec: scale to 1080 wide, plain black
+# pad to 1080x1920, audio copied unchanged.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  conv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Download master from Drive
+        run: |
+          set -e
+          curl -L -o master.mp4 "https://drive.usercontent.google.com/download?id=1Gnz4hZOrKvN-YYOYJYxjY_ts71YcE4NL&export=download&confirm=t"
+          ls -la master.mp4
+          test "$(stat -c%s master.mp4)" = "1852379855"
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 master.mp4
+
+      - name: Convert to 9:16
+        run: |
+          set -e
+          ffmpeg -y -v error -i master.mp4 \
+            -vf "scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black" \
+            -c:v libx264 -crf 23 -preset medium -c:a copy -movflags +faststart \
+            man-at-the-door-9x16.mp4
+          ls -la man-at-the-door-9x16.mp4
+
+      - name: Verify output
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
+            -show_entries format=duration -of default=noprint_wrappers=1 man-at-the-door-9x16.mp4
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name \
+            -of default=noprint_wrappers=1 man-at-the-door-9x16.mp4
+
+      - name: Upload 9:16 as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: door-9x16
+          path: man-at-the-door-9x16.mp4
+          retention-days: 30
