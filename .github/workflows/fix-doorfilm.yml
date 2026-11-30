@@ -1,0 +1,83 @@
+name: fix-doorfilm
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg unzip
+
+      - name: Download doorfilm-final
+        uses: actions/download-artifact@v4
+        with:
+          name: doorfilm-final
+          run-id: 46353065488
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: src
+
+      - name: Re-encode smaller + loudnorm two-pass audio
+        run: |
+          set -e
+          ls -la src
+          IN=$(find src -name '*.mp4' | head -1)
+          echo "IN=$IN"
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 "$IN"
+          ffmpeg -i "$IN" -vn -af loudnorm=print_format=json -f null - 2> measure1.log || true
+          python3 - "$IN" <<'PYEOF'
+          import json, subprocess, sys
+          src = sys.argv[1]
+          data = open('measure1.log').read()
+          i = data.rfind('[Parsed_loudnorm')
+          d = json.JSONDecoder().raw_decode(data[data.find('{', i):])[0]
+          print('pass1 measured:', d)
+          ln = ("loudnorm=I=-14:TP=-1.0:LRA=5:"
+                f"measured_I={d['input_i']}:measured_TP={d['input_tp']}:"
+                f"measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:"
+                f"offset={d['target_offset']}:linear=false")
+          cmd = ['ffmpeg', '-y', '-i', src,
+                 '-c:v', 'libx264', '-preset', 'fast', '-crf', '23',
+                 '-maxrate', '2700k', '-bufsize', '5400k',
+                 '-af', ln, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000',
+                 'door-film-delivery.mp4']
+          print('encode cmd:', ' '.join(cmd))
+          subprocess.run(cmd, check=True)
+          PYEOF
+          ls -la door-film-delivery.mp4
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 door-film-delivery.mp4
+
+      - name: Verify loudness of delivery file
+        run: |
+          ffmpeg -i door-film-delivery.mp4 -vn -af loudnorm=print_format=json -f null - 2>&1 | tail -14
+
+      - name: Upload delivery artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: doorfilm-delivery
+          path: door-film-delivery.mp4
+          retention-days: 14
+
+      - name: Upload to Drive
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          set -e
+          curl -sSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o rclone.zip
+          unzip -q rclone.zip
+          RCLONE_BIN=$(find . -name rclone -type f | head -1)
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          "$RCLONE_BIN" copyto door-film-delivery.mp4 "gdrive:The Man at the Door - Full Film.mp4" --progress
+          "$RCLONE_BIN" lsjson "gdrive:The Man at the Door - Full Film.mp4"
+          LINK=$("$RCLONE_BIN" link "gdrive:The Man at the Door - Full Film.mp4")
+          echo "DRIVE_LINK=$LINK"
+          echo "## The Man at the Door - Full Film" >> $GITHUB_STEP_SUMMARY
+          echo "Drive: $LINK" >> $GITHUB_STEP_SUMMARY
