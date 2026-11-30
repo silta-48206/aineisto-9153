@@ -1,0 +1,83 @@
+name: drive-beaten-bigcopy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: read
+    steps:
+      - name: Install ffmpeg + rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffprobe -version | head -1
+          curl -fsSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o /tmp/rclone.zip
+          unzip -o /tmp/rclone.zip -d /tmp
+          sudo cp /tmp/rclone-*/rclone /usr/local/bin/
+          rclone version | head -1
+
+      - name: Download source from Drive + verify
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          printf '%s' "$RCLONE_CONF" > "$HOME/rclone.conf"
+          chmod 600 "$HOME/rclone.conf"
+          mkdir -p work
+          echo "--- Drive BEFORE ---"
+          rclone --config "$HOME/rclone.conf" lsjson "gdrive:Beaten by Arithmetic - Full Film.mp4"
+          rclone --config "$HOME/rclone.conf" copyto "gdrive:Beaten by Arithmetic - Full Film.mp4" work/src.mp4 --drive-chunk-size 64M -v
+          SIZE=$(stat -c %s work/src.mp4)
+          echo "source size=$SIZE"
+          if [ "$SIZE" != "616798991" ]; then echo "SOURCE SIZE MISMATCH: got $SIZE want 616798991"; exit 1; fi
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -show_entries format=duration -of default=noprint_wrappers=1 work/src.mp4
+
+      - name: Re-encode video only (audio stream-copied bit-exact)
+        id: enc
+        run: |
+          ffmpeg -y -v error -stats -i work/src.mp4 -map 0:v:0 -map 0:a -c:v libx264 -crf 15 -preset slow -c:a copy -movflags +faststart work/big.mp4
+          SIZE=$(stat -c %s work/big.mp4)
+          SETTINGS="libx264 CRF 15 preset slow, audio copy"
+          echo "CRF encode size=$SIZE"
+          if [ "$SIZE" -le 1500000000 ]; then
+            echo "CRF result under 1.5 GB - running 2-pass fallback at 8600 kbps"
+            rm -f work/big.mp4
+            ffmpeg -y -v error -stats -i work/src.mp4 -map 0:v:0 -c:v libx264 -b:v 8600k -preset slow -pass 1 -an -f null /dev/null
+            ffmpeg -y -v error -stats -i work/src.mp4 -map 0:v:0 -map 0:a -c:v libx264 -b:v 8600k -preset slow -pass 2 -c:a copy -movflags +faststart work/big.mp4
+            SIZE=$(stat -c %s work/big.mp4)
+            SETTINGS="libx264 2-pass 8600 kbps preset slow, audio copy"
+            echo "2-pass encode size=$SIZE"
+          fi
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "settings=$SETTINGS" >> "$GITHUB_OUTPUT"
+
+      - name: Verify encode (frames, duration, size gates)
+        run: |
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 work/big.mp4
+          FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 work/big.mp4 | tr -d ' \r\n')
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 work/big.mp4 | tr -d ' \r\n')
+          SIZE=$(stat -c %s work/big.mp4)
+          echo "frames=$FRAMES duration=$DUR size=$SIZE"
+          if [ "$FRAMES" != "47108" ]; then echo "FRAME COUNT MISMATCH: got $FRAMES want 47108"; exit 1; fi
+          awk "BEGIN{exit !($DUR > 1569.3 && $DUR < 1571.3)}" || { echo "DURATION OUT OF RANGE: $DUR"; exit 1; }
+          if [ "$SIZE" -le 1500000000 ]; then echo "FINAL SIZE UNDER 1.5 GB: $SIZE"; exit 1; fi
+          echo "ALL GATES PASSED"
+
+      - name: Replace the Drive copy in place (same name)
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          rclone --config "$HOME/rclone.conf" copyto work/big.mp4 "gdrive:Beaten by Arithmetic - Full Film.mp4" --drive-chunk-size 64M -v
+          echo "--- Drive AFTER ---"
+          rclone --config "$HOME/rclone.conf" lsjson "gdrive:Beaten by Arithmetic - Full Film.mp4"
+          LINK=$(rclone --config "$HOME/rclone.conf" link "gdrive:Beaten by Arithmetic - Full Film.mp4")
+          echo "DRIVE_LINK=$LINK"
+          {
+            echo "## Beaten by Arithmetic - Full Film - BIG copy on Drive"
+            echo "- New bytes: ${{ steps.enc.outputs.size }}"
+            echo "- Settings: ${{ steps.enc.outputs.settings }}"
+            echo "- Link: $LINK"
+          } >> "$GITHUB_STEP_SUMMARY"
