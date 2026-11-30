@@ -2,17 +2,17 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=9627df5446995cc4ae92c9f58124f010bf89e9c74afc63f5bea183f267b403e7
-archive_size=54910332
+archive_sha256=2b8384f78f86dc7eeceac2714464964368d6a4cc09b4e06f89368efd41ae1443
+archive_size=55136264
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=5e60d872a982106efe1dea9795bc86aa815a6e2e9c9c0d9a36aae3cc5db801c7
+encrypted_sha256=47c50574fa6b8e8b8356ac4b1e5310fd03133d1400a86f72f8ac1164d83d4a24
 part_count=6
-created_utc=2026-11-30T00:57:34Z
-source_dir=doorpart10-payload
+created_utc=2026-11-30T00:57:42Z
+source_dir=doorpart11-payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=6f6bd71e53370fae48b75cb3e6e7f7b9a79a6d3ae0ee53b0ee07adff2579f671 size=10485760
-payload.tar.gz.enc.part-001 sha256=a800a8bc18735b76865c8481c893e4c24c06268abad09c2ad9338ad181c0490a size=10485760
-payload.tar.gz.enc.part-002 sha256=a3d514fe35ed80bb083d973e0ff3019f01c7d88f6f9460b78142b3d853de92c7 size=10485760
-payload.tar.gz.enc.part-003 sha256=92edc160a92ea0c34ae133ed71bcaf8bda9afce003e7ce93bb0df57179c67df3 size=10485760
-payload.tar.gz.enc.part-004 sha256=f7256cc8dc135ee6eccdabc2051bddeca0873d67c138398b5322dff342dc0772 size=10485760
-payload.tar.gz.enc.part-005 sha256=c5d2169f5b13eb0ed85a093f8ce2dd483ff087a7b4a5670710b4f61756953c9e size=2481552
+payload.tar.gz.enc.part-000 sha256=72a0104b21d8b5ea9804af8fd6c3f6ad330a4fe580fea0dd9e825163273af36a size=10485760
+payload.tar.gz.enc.part-001 sha256=11b31450f39b96660814bf4bfdf9c500b9ee6db2cf23e4e2fb95e075aea5e2e6 size=10485760
+payload.tar.gz.enc.part-002 sha256=9b35b405d1e747d7c809bf72922463a65844e99f4a52ceb0a4f60bda85a56619 size=10485760
+payload.tar.gz.enc.part-003 sha256=d43e65d262a7d67be756dcdebaf24e49b9db9eec8a5c87bc90d0be80c72fc5c9 size=10485760
+payload.tar.gz.enc.part-004 sha256=2c1d1b1bcd739e92994cb24e66c9820b99bb9689fa680d6c34489536d4789d7b size=10485760
+payload.tar.gz.enc.part-005 sha256=d5f936d27b337e2d291d613c6cfcd81a324528c20018e012ef9a2ee228033f4f size=2707488
