@@ -36,7 +36,7 @@ jobs:
           SIZE=$(stat -c %s "$FF")
           echo "size=$SIZE"
           echo "size=$SIZE" >> "$GITHUB_OUTPUT"
-          if [ "$SIZE" != "1851924304" ]; then echo "SIZE MISMATCH: got $SIZE want 1851924304"; exit 1; fi
+          if [ "$SIZE" != "1852379855" ]; then echo "SIZE MISMATCH: got $SIZE want 1852379855"; exit 1; fi
           ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 "$FF"
           MEASURE=$(ffmpeg -i "$FF" -vn -af loudnorm=print_format=json -f null - 2>&1 | tail -n 12)
           echo "$MEASURE"
