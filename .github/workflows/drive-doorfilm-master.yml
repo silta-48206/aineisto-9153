@@ -1,0 +1,74 @@
+name: drive-doorfilm-master
+
+on:
+  workflow_dispatch:
+
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Download the CRF-17 master artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: doorfilm-final
+          run-id: 46353065488
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffprobe -version | head -1
+
+      - name: Verify the master file
+        id: verify
+        run: |
+          cd dl
+          ls -la
+          FF=$(ls *.mp4 | head -1)
+          echo "master file: $FF"
+          echo "file=$FF" >> "$GITHUB_OUTPUT"
+          SIZE=$(stat -c %s "$FF")
+          echo "size=$SIZE"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          if [ "$SIZE" != "1851924304" ]; then echo "SIZE MISMATCH: got $SIZE want 1851924304"; exit 1; fi
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 "$FF"
+          MEASURE=$(ffmpeg -i "$FF" -vn -af loudnorm=print_format=json -f null - 2>&1 | tail -n 12)
+          echo "$MEASURE"
+          LUFS=$(echo "$MEASURE" | grep '"input_i"' | grep -o '[-.0-9]*' | head -1)
+          TP=$(echo "$MEASURE" | grep '"input_tp"' | grep -o '[-.0-9]*' | head -1)
+          echo "lufs=$LUFS" >> "$GITHUB_OUTPUT"
+          echo "tp=$TP" >> "$GITHUB_OUTPUT"
+
+      - name: Install rclone
+        run: |
+          curl -fsSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o /tmp/rclone.zip
+          unzip -o /tmp/rclone.zip -d /tmp
+          sudo cp /tmp/rclone-*/rclone /usr/local/bin/
+          rclone version | head -1
+
+      - name: Replace the Drive copy in place (same name)
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          printf '%s' "$RCLONE_CONF" > "$HOME/rclone.conf"
+          chmod 600 "$HOME/rclone.conf"
+          echo "--- Drive BEFORE ---"
+          rclone --config "$HOME/rclone.conf" lsjson "gdrive:The Man at the Door - Full Film.mp4"
+          rclone --config "$HOME/rclone.conf" copyto "dl/${{ steps.verify.outputs.file }}" "gdrive:The Man at the Door - Full Film.mp4" --drive-chunk-size 64M -v
+          echo "--- Drive AFTER ---"
+          rclone --config "$HOME/rclone.conf" lsjson "gdrive:The Man at the Door - Full Film.mp4"
+          LINK=$(rclone --config "$HOME/rclone.conf" link "gdrive:The Man at the Door - Full Film.mp4")
+          echo "DRIVE_LINK=$LINK"
+          {
+            echo "## The Man at the Door - Full Film - MASTER on Drive"
+            echo "- Master bytes: ${{ steps.verify.outputs.size }}"
+            echo "- LUFS: ${{ steps.verify.outputs.lufs }}"
+            echo "- TP: ${{ steps.verify.outputs.tp }}"
+            echo "- Link: $LINK"
+          } >> "$GITHUB_STEP_SUMMARY"
