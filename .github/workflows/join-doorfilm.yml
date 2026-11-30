@@ -1,0 +1,286 @@
+name: join-doorfilm
+
+on:
+  workflow_dispatch:
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg unzip
+
+      - name: Download doorhook-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorhook-render1-segments
+          run-id: 46281230162
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorhook-render1-segments
+      - name: Download doorhook-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorhook-render2-segments
+          run-id: 46282900571
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorhook-render2-segments
+      - name: Download doorpart1-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart1-render1-segments
+          run-id: 46311259057
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart1-render1-segments
+      - name: Download doorpart1-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart1-render2-segments
+          run-id: 46311267866
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart1-render2-segments
+      - name: Download doorpart2-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart2-render1-segments
+          run-id: 46314920618
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart2-render1-segments
+      - name: Download doorpart2-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart2-render2-segments
+          run-id: 46314930513
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart2-render2-segments
+      - name: Download doorpart3-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart3-render1-segments
+          run-id: 46328575908
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart3-render1-segments
+      - name: Download doorpart3-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart3-render2-segments
+          run-id: 46328586724
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart3-render2-segments
+      - name: Download doorpart4-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart4-render1-segments
+          run-id: 46331669234
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart4-render1-segments
+      - name: Download doorpart4-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart4-render2-segments
+          run-id: 46331679944
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart4-render2-segments
+      - name: Download doorpart5-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart5-render1-segments
+          run-id: 46334927987
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart5-render1-segments
+      - name: Download doorpart5-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart5-render2-segments
+          run-id: 46334937263
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart5-render2-segments
+      - name: Download doorpart6-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart6-render1-segments
+          run-id: 46337089391
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart6-render1-segments
+      - name: Download doorpart6-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart6-render2-segments
+          run-id: 46337098037
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart6-render2-segments
+      - name: Download doorpart7-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart7-render1-segments
+          run-id: 46339834769
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart7-render1-segments
+      - name: Download doorpart7-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart7-render2-segments
+          run-id: 46339842785
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart7-render2-segments
+      - name: Download doorpart8-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart8-render1-segments
+          run-id: 46342152901
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart8-render1-segments
+      - name: Download doorpart8-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart8-render2-segments
+          run-id: 46342162411
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart8-render2-segments
+      - name: Download doorpart9-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart9-render1-segments
+          run-id: 46344423448
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart9-render1-segments
+      - name: Download doorpart9-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart9-render2-segments
+          run-id: 46344433499
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart9-render2-segments
+      - name: Download doorpart9-render3-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart9-render3-segments
+          run-id: 46344443116
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart9-render3-segments
+      - name: Download doorpart10-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart10-render1-segments
+          run-id: 46346904988
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart10-render1-segments
+      - name: Download doorpart10-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart10-render2-segments
+          run-id: 46346915013
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart10-render2-segments
+      - name: Download doorpart11-render1-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart11-render1-segments
+          run-id: 46350136604
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart11-render1-segments
+      - name: Download doorpart11-render2-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart11-render2-segments
+          run-id: 46350145475
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart11-render2-segments
+      - name: Download doorpart11-render3-segments
+        uses: actions/download-artifact@v4
+        with:
+          name: doorpart11-render3-segments
+          run-id: 46350154530
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: arts/doorpart11-render3-segments
+
+      - name: Assemble sections
+        run: |
+          set -e
+          find arts -type f | sort | head -80
+          mkdir -p sec mix
+          for key in hook p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11; do
+            if [ "$key" = "hook" ]; then pat="doorhook-render"; else pat="doorpart${key#p}-render"; fi
+            mkdir -p sec/$key
+            find "$PWD/arts" -path "*${pat}*" -name 'seg-*.mp4' | sort > sec/$key/list-raw.txt
+            wc -l sec/$key/list-raw.txt
+            sed "s/^/file '/; s/$/'/" sec/$key/list-raw.txt > sec/$key/list.txt
+            ffmpeg -y -f concat -safe 0 -i sec/$key/list.txt -c copy sec/$key.mp4
+          done
+          find arts -name '*-mix.wav' | sort
+          cp "$(find arts -name 'door-hook-mix.wav' | head -1)" mix/hook.wav
+          for p in 1 2 3 4 5 6 7 8 9 10 11; do cp "$(find arts -name "doorpart${p}-mix.wav" | head -1)" mix/p${p}.wav; done
+          ls -la sec mix
+
+      - name: Join with crossfades + full mix
+        run: |
+          set -e
+          INS=""
+          for key in hook p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11; do INS="$INS -i sec/$key.mp4"; done
+          for key in hook p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11; do INS="$INS -i mix/$key.wav"; done
+          ffmpeg -y $INS -filter_complex "[0:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v0];[1:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v1];[2:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v2];[3:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v3];[4:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v4];[5:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v5];[6:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v6];[7:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v7];[8:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v8];[9:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v9];[10:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v10];[11:v]format=yuv420p,fps=30,setsar=1,settb=AVTB[v11];[v0][v1]xfade=transition=fade:duration=0.5:offset=88.7667[x1];[x1][v2]xfade=transition=fade:duration=0.5:offset=228.1333[x2];[x2][v3]xfade=transition=fade:duration=0.5:offset=334.3667[x3];[x3][v4]xfade=transition=fade:duration=0.5:offset=471.2333[x4];[x4][v5]xfade=transition=fade:duration=0.5:offset=609.4000[x5];[x5][v6]xfade=transition=fade:duration=0.5:offset=698.3667[x6];[x6][v7]xfade=transition=fade:duration=0.5:offset=791.7000[x7];[x7][v8]xfade=transition=fade:duration=0.5:offset=899.7000[x8];[x8][v9]xfade=transition=fade:duration=0.5:offset=1012.6333[x9];[x9][v10]xfade=transition=fade:duration=0.5:offset=1170.5667[x10];[x10][v11]xfade=transition=fade:duration=0.5:offset=1283.5667[x11];[12:a]adelay=0|0[a0];[13:a]adelay=88767|88767[a1];[14:a]adelay=228133|228133[a2];[15:a]adelay=334367|334367[a3];[16:a]adelay=471233|471233[a4];[17:a]adelay=609400|609400[a5];[18:a]adelay=698367|698367[a6];[19:a]adelay=791700|791700[a7];[20:a]adelay=899700|899700[a8];[21:a]adelay=1012633|1012633[a9];[22:a]adelay=1170567|1170567[a10];[23:a]adelay=1283567|1283567[a11];[a0][a1][a2][a3][a4][a5][a6][a7][a8][a9][a10][a11]amix=inputs=12:duration=longest:normalize=0,apad=whole_dur=1470.90[aout]" -map "[x11]" -map "[aout]" -c:v libx264 -preset fast -crf 17 -c:a aac -b:a 256k -ar 48000 door-film-joined.mp4
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 door-film-joined.mp4
+
+      - name: Loudness measure + plain-gain trim
+        run: |
+          set -e
+          ffmpeg -i door-film-joined.mp4 -af loudnorm=print_format=json -f null - 2> measure.log || true
+          python3 - <<'PYEOF'
+          import json, subprocess
+          data = open('measure.log').read()
+          i = data.rfind('[Parsed_loudnorm')
+          d = json.JSONDecoder().raw_decode(data[data.find(chr(123), i):])[0]
+          I, TP = float(d['input_i']), float(d['input_tp'])
+          print('measured I', I, 'TP', TP)
+          g = min(-14.0 - I, -1.0 - TP)
+          print('plain gain', g)
+          if abs(g) > 0.15:
+              subprocess.run(['ffmpeg', '-y', '-i', 'door-film-joined.mp4', '-c:v', 'copy',
+                              '-af', f'volume={g:.2f}dB', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000',
+                              'door-film-final.mp4'], check=True)
+          else:
+              subprocess.run(['cp', 'door-film-joined.mp4', 'door-film-final.mp4'], check=True)
+          PYEOF
+          ffmpeg -i door-film-final.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -14
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 door-film-final.mp4
+
+      - name: Extract check stills (1 per second)
+        run: |
+          mkdir -p stills
+          ffmpeg -y -i door-film-final.mp4 -vf fps=1 stills/f-%04d.jpg
+          ls stills | wc -l
+
+      - name: Upload final film
+        uses: actions/upload-artifact@v4
+        with:
+          name: doorfilm-final
+          path: door-film-final.mp4
+          retention-days: 14
+
+      - name: Upload check stills
+        uses: actions/upload-artifact@v4
+        with:
+          name: doorfilm-stills
+          path: stills/
+          retention-days: 14
+
+      - name: Upload to Drive
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          set -e
+          curl -sSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o rclone.zip
+          unzip -q rclone.zip
+          RCLONE_BIN=$(find . -name rclone -type f | head -1)
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          "$RCLONE_BIN" copyto door-film-final.mp4 "gdrive:The Man at the Door - Full Film.mp4" --progress
+          LINK=$("$RCLONE_BIN" link "gdrive:The Man at the Door - Full Film.mp4")
+          echo "DRIVE_LINK=$LINK"
+          echo "## The Man at the Door - Full Film" >> $GITHUB_STEP_SUMMARY
+          echo "Drive: $LINK" >> $GITHUB_STEP_SUMMARY
