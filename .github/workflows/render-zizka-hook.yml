@@ -67,7 +67,7 @@ jobs:
 
       - name: Install project deps
         working-directory: work
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Render range (PNG rolling encode, Spain method)
         working-directory: work
