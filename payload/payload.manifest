@@ -2,14 +2,14 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=842004d0bf383d4e34c8dca182b77180957fdc54b88a345b902566570dabe4d5
-archive_size=31405113
+archive_sha256=bbcba92eb7fc1cddb05bf5fe7aa15c8650f01cb7772c39b95fea028f8df95b9a
+archive_size=31443939
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=e3586fa024f353d3f0120c599cbda80cf69eab98b89da13d1fb9c6b7fecb43b9
+encrypted_sha256=4fc9c1dce18ee630b1845a2f4a9987e1ae44cff89c1134cc221835803b043a2f
 part_count=3
-created_utc=2026-12-02T17:05:07Z
+created_utc=2026-12-02T17:32:37Z
 source_dir=zizkahook-payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=52c4a1822881c740f288f777f79a19a2a015e0e3205637cef5468829b64ecfa3 size=10485760
-payload.tar.gz.enc.part-001 sha256=e910e476fdf12637256ffa10a741952ad14dbb64566aabfb90e26c2fa71a83a2 size=10485760
-payload.tar.gz.enc.part-002 sha256=e2c0e34410632393d0dfa1b43bb3f8830efb0cf24d5eb7faa36f87be8fefd63a size=10433616
+payload.tar.gz.enc.part-000 sha256=df2231c71b416f33316aa6b5ad00d342727860c4cf370b5a9c6b85b70fc4e253 size=10485760
+payload.tar.gz.enc.part-001 sha256=e2d5448d0547bc9aeda3da69387dd5ca6018f0d69a06cb2f7dbe21234a9befb6 size=10485760
+payload.tar.gz.enc.part-002 sha256=b2dbc08d0789ffd29d19b445f3719bd4d7020313714381288fb7f190faae52a8 size=10472448
