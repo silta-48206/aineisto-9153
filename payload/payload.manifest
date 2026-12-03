@@ -1,0 +1,16 @@
+# encrypted-public render payload manifest
+# Only hashes and sizes — no content, no password.
+format=1
+archive_file=payload.tar.gz
+archive_sha256=fcf2ff694cc3d48b05cf7b813a590af4a3009bf4a97314c5611505a2de7b577b
+archive_size=32196268
+encrypted_file=payload.tar.gz.enc
+encrypted_sha256=d3805981c1bcafb59d266556f805c5e278a25ea6801606a357f3bb6e334d5212
+part_count=4
+created_utc=2026-12-03T13:40:39Z
+source_dir=prussialhook-payload
+# parts:
+payload.tar.gz.enc.part-000 sha256=0536847a55e799a3162ce0704d0bebe42e988055d42af91b810adb018f408d40 size=10485760
+payload.tar.gz.enc.part-001 sha256=45c31efe6b8183a9dc608cf993b28a158f11e30a1a0959dc01c8c8e254b8aab2 size=10485760
+payload.tar.gz.enc.part-002 sha256=ed28acac75ffd0e6909d91ddf77b6c929c386c2d7c7c622847d07c1ee67b190e size=10485760
+payload.tar.gz.enc.part-003 sha256=5f05be787f67cf5d9c55317f99642da035e2c7fa2db69233f1fe069b584673de size=739008
