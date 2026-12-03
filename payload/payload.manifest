@@ -2,16 +2,16 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=0654d93d79fd6d9971ea8ff4ad11842cc8fca2fce33f86a0f1dc9b71ee3b528a
-archive_size=45813341
+archive_sha256=d3e1c1680681b009defa944df12da17156f0692190eaefbe0c4679db21c931f2
+archive_size=49684554
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=82ea3ad207ab57bee6406c20a5cad971d1df90a58756811a27d8353b38a406f4
+encrypted_sha256=195ef3f9abe5e396e5bc92d1d0f987aa8932d5e4c4915da5db243f773e3cc3dc
 part_count=5
-created_utc=2026-12-03T17:20:23Z
+created_utc=2026-12-03T19:14:03Z
 source_dir=prussialhook-payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=93d190142576fb51e0320ba4e4908fc74e74afc60730ea791e155ce06bd00fd5 size=10485760
-payload.tar.gz.enc.part-001 sha256=6494724a1f50ffd9e105b90a62b03fa3bcff8f6dced808fc22887531e6286fc1 size=10485760
-payload.tar.gz.enc.part-002 sha256=b61fd46859f48678ea7ecedd331bd80d0968072f728f6a098c239b96710ee0b5 size=10485760
-payload.tar.gz.enc.part-003 sha256=6f3d15f377f7479194b18a4c28c4ae9b7da29eeec2d7097ede040d8518914d32 size=10485760
-payload.tar.gz.enc.part-004 sha256=33df3cd7fa92331d96381a42601571ab2daf59d0cf3e9136ea10e8acddb27904 size=3870320
+payload.tar.gz.enc.part-000 sha256=535b8863b26b4ad51ece7606ae9638726e91c98af3adcb08c4954f70c15450fb size=10485760
+payload.tar.gz.enc.part-001 sha256=09ff3cab2181930772c781ea9d4ddfe276dc65477a4bb00fe1251b57404e3230 size=10485760
+payload.tar.gz.enc.part-002 sha256=c9a8afdda1be2068629682b7bce378e7b8f340aee3203dd0f6dcb2ba28c799d8 size=10485760
+payload.tar.gz.enc.part-003 sha256=2bf0bbe4776ea6b9be40d23a8243c6b7482b2f604abfa61504dd04917b08f3bf size=10485760
+payload.tar.gz.enc.part-004 sha256=1a2906f98be6359fd4fd54773a6a48ad365094110245749b3face739901cedb9 size=7741536
