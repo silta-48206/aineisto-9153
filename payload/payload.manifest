@@ -1,0 +1,22 @@
+# encrypted-public render payload manifest
+# Only hashes and sizes — no content, no password.
+format=1
+archive_file=payload.tar.gz
+archive_sha256=76d4527cb8f1425f6e8b1ecb7805dc419b86244d6fae4410669c7487ef23cce4
+archive_size=101605138
+encrypted_file=payload.tar.gz.enc
+encrypted_sha256=5467f5fc6d0d30939c0c4f3fb9467ab6e2bc4ce1c7a74b3abbef8f0d1c7c602b
+part_count=10
+created_utc=2026-12-04T16:52:56Z
+source_dir=prussiapart-payload
+# parts:
+payload.tar.gz.enc.part-000 sha256=d5afd0b7455b0081b51414b4a8413de84ae9bab6d1c1476830faf539462e0b42 size=10485760
+payload.tar.gz.enc.part-001 sha256=a105b2a41d114fdadb92e8dbea022e5db41007db781db853526e591dcd1f407e size=10485760
+payload.tar.gz.enc.part-002 sha256=d5271ad19c8be1bf1cde3c0919b5400726fcf3f8a2dac907ac1ffe9effe39b50 size=10485760
+payload.tar.gz.enc.part-003 sha256=1525757d23e8e7be205686464ba3412b9e7494071c49047dde486db81922f95f size=10485760
+payload.tar.gz.enc.part-004 sha256=816f04d48e7e9c6985e8d7738300dd054b347f75dc027a6e4cfbe7d92b4fb71e size=10485760
+payload.tar.gz.enc.part-005 sha256=838d7774d1a315724e14996cffa29fa7ed0c8d6e1bfd21a7d90839780d4d95d9 size=10485760
+payload.tar.gz.enc.part-006 sha256=f8c40b1e7cbafb2bed106454e4c7c540a571e1d71482c45068eb11fd0f6dd592 size=10485760
+payload.tar.gz.enc.part-007 sha256=b507747aa9b872f1ddcf7fad87d068f0746e03c09d4d7dd67c0af0498798202b size=10485760
+payload.tar.gz.enc.part-008 sha256=87c7d75520cc1fee8e066fcc6094d5e8753e599c45e7b0975509f11f7205e172 size=10485760
+payload.tar.gz.enc.part-009 sha256=53f7a5e1c8460e0d0b97c857334807534663cb7e03a1cd10accb0c9542b3f891 size=7233328
