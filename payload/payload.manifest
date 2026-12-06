@@ -1,0 +1,16 @@
+# encrypted-public render payload manifest
+# Only hashes and sizes — no content, no password.
+format=1
+archive_file=payload.tar.gz
+archive_sha256=42e647bbb6d729f03e2b3f209101b390d18164830a3e87fb97dd1501ab1faac7
+archive_size=33483568
+encrypted_file=payload.tar.gz.enc
+encrypted_sha256=5441a71e0795413d7e9d5c984620e4d6f06f097e92962380579894b8c1f240d5
+part_count=4
+created_utc=2026-12-06T21:30:18Z
+source_dir=twohourspayload
+# parts:
+payload.tar.gz.enc.part-000 sha256=06b6d305a05712acfdb63ee3bf250da18625d4e9282a6fe7b7db7bee5f7bbbd8 size=10485760
+payload.tar.gz.enc.part-001 sha256=dba8a53a30d5dd055b4b3ddf6c3506dc73594055511d85b640bc6c427ba0f1e4 size=10485760
+payload.tar.gz.enc.part-002 sha256=4cd18b42aa6b717a10a3bd5b505ef001fb362dd8482616e7be978367a5fe41c5 size=10485760
+payload.tar.gz.enc.part-003 sha256=e09060bccd6fc21eb60f4a6af6ae7d33b65016819587d446a3ed8b62d7923aa7 size=2026320
