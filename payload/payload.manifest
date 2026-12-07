@@ -2,19 +2,16 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=70644d4f0c225fa5a6e14b31299d69a81b29509e5188e5888de91f4ab8626d52
-archive_size=81298157
+archive_sha256=eca083f667ec5d799b4e4f3118f2713d01fdaf9f1403148907cc7dbcc46077d1
+archive_size=42423380
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=974448fe68f406bf0902d3e7e932fe9de6ebdf9e721cf24b7903c8d88e6704f9
-part_count=8
-created_utc=2026-12-06T23:15:14Z
+encrypted_sha256=bea19f39892029af8a75db34f70a725a3a250c1e593e756e69480f6d32a0a201
+part_count=5
+created_utc=2026-12-07T07:46:06Z
 source_dir=twohourspayload
 # parts:
-payload.tar.gz.enc.part-000 sha256=bb7a0d076f4b6a986e6eb1bc1cb7194ad91639baac783e01adb63f14c495ac05 size=10485760
-payload.tar.gz.enc.part-001 sha256=d1d363d3e9f1d7337df3b422f4b3302af826a46fc9d8d64dbbc4e66c4f87637c size=10485760
-payload.tar.gz.enc.part-002 sha256=ecaf0d380c9a273b18dc8e9b9e8ff4b6dc9c32145acb0c78d0de796bd5994c3e size=10485760
-payload.tar.gz.enc.part-003 sha256=b5a50845b1f8260df8b76541b7f45d114726b455153a78c217f1bf2d5caa0527 size=10485760
-payload.tar.gz.enc.part-004 sha256=1aa5e643229176b827f981230e204b22178a52f79c005af0a819b70365d8d95b size=10485760
-payload.tar.gz.enc.part-005 sha256=9ea9ae9467ffa82d2688cef7d58399b33f184251b2e0d462df35df34dfc30e6c size=10485760
-payload.tar.gz.enc.part-006 sha256=966d631596cc59137aaf4be51109affb147ee0075240106777fab4788201a342 size=10485760
-payload.tar.gz.enc.part-007 sha256=c9728daced7edc90e0bcb96cfee774567be09fed8553b786ba8d101bd1aa3918 size=7897856
+payload.tar.gz.enc.part-000 sha256=ed1bc6eede09fca35fc07302e7d5f6402242fae9b48f5a8d0dee78d768c4690c size=10485760
+payload.tar.gz.enc.part-001 sha256=6280c99dcbbd93e0d65b1c19f10e96bbfa16d6f730fa64755a5a0cffa7bd40d2 size=10485760
+payload.tar.gz.enc.part-002 sha256=97d75d1cdf260032feb32329872988a18f96447b7fa455e186cf48b313f9a65f size=10485760
+payload.tar.gz.enc.part-003 sha256=5df347b41cf54ec1e51f6889a63034c59691fdda8a6020994bed7acb3f439138 size=10485760
+payload.tar.gz.enc.part-004 sha256=19145118128b1dbc8a0e8c5502ac4f567dd40744733e861ae735772379ede2c1 size=480368
