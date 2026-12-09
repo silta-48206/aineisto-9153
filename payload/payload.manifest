@@ -2,19 +2,18 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=c83c47e5f1f87a5fab91a0d54021efee441779fe75ba543a656ec9f47a57237c
-archive_size=77209902
+archive_sha256=4b59f50483f0c7bc9db77b84bb45897d77ad85c33a9f8c751a0987cb7abfa378
+archive_size=67669374
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=11630bfc83f7c05555a9a02121efe182ef61dbd496484347204fb323307975e6
-part_count=8
-created_utc=2026-12-09T13:31:53Z
-source_dir=francepart1v2payload
+encrypted_sha256=03601851b413b098b2f0b11bf6e0df72e5199116262ac2e32bf5d7bcfca32282
+part_count=7
+created_utc=2026-12-09T14:22:31Z
+source_dir=francepart2v2payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=b1146f23e42be9c463806a7df71c91cf4aa39c7c3fab7ddaef154885a6c4ad51 size=10485760
-payload.tar.gz.enc.part-001 sha256=36b98a56c4dc6c42f9ff912a9751f843450543e075ce6517c6f436c59f6e73a8 size=10485760
-payload.tar.gz.enc.part-002 sha256=11799645a699f3a38943362bf2eab295e056f3279d31fb7599a044e92cdd9d21 size=10485760
-payload.tar.gz.enc.part-003 sha256=2c18c6c9ea39bd1f6fa7d27eea0961821c92a9ed7256dd903ca7f55124aa7ae6 size=10485760
-payload.tar.gz.enc.part-004 sha256=6d6c2481a045125f4700a4c11c8ac6908e9254c6c459e4aeddd004922cadf1a9 size=10485760
-payload.tar.gz.enc.part-005 sha256=a59c1099ee1f874e37a522367bf83c2181d430a2abc1e06c130e5c07455ccd65 size=10485760
-payload.tar.gz.enc.part-006 sha256=bc5ca7a6679316e80e94d71bec85e88305a3af6221cc78e6fa872564933840c5 size=10485760
-payload.tar.gz.enc.part-007 sha256=3662237dc48674912b6af21fbea0d539bd9ed733b765906a85adbf556ed1bc60 size=3809600
+payload.tar.gz.enc.part-000 sha256=e0d5ec29bc41c2c15a274d1a43850a756f9282a9261b2ee59aae2e4d9a30e2fd size=10485760
+payload.tar.gz.enc.part-001 sha256=edfba021e76b320a007531282c94f36151ddb2506bbe5085f9ed8c116bf00be5 size=10485760
+payload.tar.gz.enc.part-002 sha256=8a6cc3bf771b92384c8b3888b13f632f9c1c07b180df11ff07437c5005f21aee size=10485760
+payload.tar.gz.enc.part-003 sha256=f802a12d1d57a2e927ab67b8c41df5b2b237a33403f5660c066789d0728c41bf size=10485760
+payload.tar.gz.enc.part-004 sha256=5db46f7a69795ecda442dd0e3f4a4295668c02084ed704febaf8d93e4c8caa27 size=10485760
+payload.tar.gz.enc.part-005 sha256=795758cdf5a42c32cfdb4390e978de8ec8924762338b893c5ea192e47512c64b size=10485760
+payload.tar.gz.enc.part-006 sha256=aaa82e5e2300ec7ca24cbfc6d83d46afc0a6f193433a2696612a1b4078793c72 size=4754832
