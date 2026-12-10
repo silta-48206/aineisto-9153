@@ -2,15 +2,14 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=cd4b64c20eefa699c59e52718fda8cc99d200cce06da26e4ace502fd2d35667b
-archive_size=34618272
+archive_sha256=205c648170ae6f6d19f1fc02a38f6ce0c95cd47a9d30cbfbc858aa980933636e
+archive_size=29066703
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=9f19def53ce5b6ca510f794b5540d828f8c044fe8b170cad9514fa5ea579cfbc
-part_count=4
-created_utc=2026-12-10T18:40:23Z
-source_dir=moscowhookpayload
+encrypted_sha256=9e90722f8bded2b738697c5ac1e115c728fce37f2eb72ee29095ed984311b7f0
+part_count=3
+created_utc=2026-12-10T21:21:17Z
+source_dir=moscowpart1payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=aa7ca4c2dff8d9b749c11ed2574100e666eae1dd7b8b65b39ed8c73f85ec5fab size=10485760
-payload.tar.gz.enc.part-001 sha256=2c33bf9ec0e7b0ce38e44a802f141158298a78f2fe8f470557cffd591371b10e size=10485760
-payload.tar.gz.enc.part-002 sha256=1901dbe4173b86ae072e995807d953101583118d4f81930a9db7c8fbdc441dc2 size=10485760
-payload.tar.gz.enc.part-003 sha256=2e67e9161ea65fca99f0510e662bc696f3cd3fc50aa2e90bac8a3f4484a3d0fb size=3161024
+payload.tar.gz.enc.part-000 sha256=009226e2ccd80991f0fc854ac340b3228a80463d7e21a760d2ad0114063313b7 size=10485760
+payload.tar.gz.enc.part-001 sha256=fc192e496f4087238185492f20c13f91f3f29076e3204a14dac81aeca1ae6ed1 size=10485760
+payload.tar.gz.enc.part-002 sha256=7f7b24aab262770bddca48a78a8bbd3b02d5d9c3459025302efcb45124f693ff size=8095200
