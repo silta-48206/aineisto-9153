@@ -1,0 +1,85 @@
+name: render-moscow-part4
+
+# ENCRYPTED-PUBLIC route — Moscow film PART 4. The repo is PUBLIC; it contains
+# ONLY AES-256 ciphertext (payload/) + unpack.sh. The runner decrypts into
+# work/ with the RENDER_KEY secret, then renders a frame range with the
+# rolling-encode method (PNG lossless, 600-frame chunks). Audio lives inside
+# the composition (voice + Vox SFX in public) and is muxed locally from the
+# same cue design. Output ships as artifacts — never committed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "render1 | render2 | render3 | render4 | render5 | render6 | render7 | render8 | render9 (8x600 + 273 = 5073f)"
+        required: true
+        default: "render1"
+      start:
+        description: "First frame"
+        required: false
+        default: "0"
+      end:
+        description: "Last frame (inclusive)"
+        required: false
+        default: "0"
+
+jobs:
+  part4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install system deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip3 install --break-system-packages pillow numpy scipy
+
+      - name: Check RENDER_KEY secret is set
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+        run: |
+          if [ -z "$RENDER_KEY" ]; then
+            echo "ERROR: RENDER_KEY secret is not set on this repo." >&2
+            exit 1
+          fi
+          echo "RENDER_KEY secret is present (value never printed)."
+
+      - name: Unpack encrypted payload
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+        run: bash unpack.sh payload work
+
+      - name: Pick a Chrome
+        run: |
+          if [ -n "$(command -v google-chrome)" ]; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            curl -sL -o /tmp/chrome.zip https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.38/linux64/chrome-linux64.zip
+            unzip -q /tmp/chrome.zip -d /tmp/chrome
+            echo "CHROME_PATH=/tmp/chrome/chrome-linux64/chrome" >> "$GITHUB_ENV"
+          fi
+          echo "Using CHROME_PATH=$CHROME_PATH"
+
+      - name: Install project deps
+        working-directory: work
+        run: npm ci --no-audit --no-fund
+
+      - name: Render range (PNG rolling encode)
+        working-directory: work
+        run: bash ci_range.sh "moscow-part4-${{ inputs.mode }}" "$GITHUB_WORKSPACE/work/src/indexMoscowPart4.tsx" MoscowPart4 ${{ inputs.start }} ${{ inputs.end }}
+
+      - name: Upload segments
+        uses: actions/upload-artifact@v4
+        with:
+          name: moscow-part4-${{ inputs.mode }}-segments
+          path: |
+            work/segs/
+            work/finish-moscow-part4-${{ inputs.mode }}.log
+          retention-days: 14
+          if-no-files-found: warn
