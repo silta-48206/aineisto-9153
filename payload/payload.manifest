@@ -2,18 +2,18 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=8620ef5dbbd23c8c7c04c0dbe80c3553ccce38ab214768fcb7775c8f8eb2ebe0
-archive_size=63438074
+archive_sha256=35771bbaf0dfdc42b91e5eb56f669e491d09520eecbbb1bce7a2180ed37a17cd
+archive_size=63438005
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=c77a12a97574b3ba2f2e35145bf54f0cd20143f6b8647aa99c9406eea5677421
+encrypted_sha256=56f219893d6b561b2a973035529340bc3e4cdc9c20247852d4f99863ce6d66ac
 part_count=7
-created_utc=2026-12-12T20:19:35Z
+created_utc=2026-12-12T20:40:03Z
 source_dir=greecepart1payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=d4c0f79c33c6d8a136bd5157737222235668bd6962f2f8347e00bc287b2cdd1e size=10485760
-payload.tar.gz.enc.part-001 sha256=d3a810c987f5c7156959de4d37a21465fc9e99b291d7fcc5a5f45c82a4e9b3f0 size=10485760
-payload.tar.gz.enc.part-002 sha256=63600865d973279c32506928edfa11bd9a78e14e8847b452c3bac01faf281b14 size=10485760
-payload.tar.gz.enc.part-003 sha256=3cb5f6f6c8f18e6256507948a07736a65c08cb6bc5701dbe641965c9443089bc size=10485760
-payload.tar.gz.enc.part-004 sha256=ad22f2dbe2c92037a14f7f741c66e34afd14bc6577f683899358596465024ebc size=10485760
-payload.tar.gz.enc.part-005 sha256=8c921f055d6d81dc9d7fb39a9d9197943a862d43232201229ddae6764eb761db size=10485760
-payload.tar.gz.enc.part-006 sha256=8ce29582fa0d56d4a90f405eac679ee5d17d2b0c6be32dcc829d521c06319ade size=523536
+payload.tar.gz.enc.part-000 sha256=4002e554e5e912ab0c74e5cd66c7330af7e734c65b6092d70a12dce880f6a750 size=10485760
+payload.tar.gz.enc.part-001 sha256=66dcd878324488e51110d1473d07c056cedeed9357e15ab0ebc189a0ae93a020 size=10485760
+payload.tar.gz.enc.part-002 sha256=2c4985669f8278d09c9b1d2fa6ea2ffe891e9fbf602f23793746ffd56ef27f5f size=10485760
+payload.tar.gz.enc.part-003 sha256=0238b6bc6a0c60c2f518af405ca0400d5386d73ab3fc899e1506b47bb343fa81 size=10485760
+payload.tar.gz.enc.part-004 sha256=7ee49a99b42a68073711016451bb0e2a826edabfd2e2ab8fd2a58c18c0ecf982 size=10485760
+payload.tar.gz.enc.part-005 sha256=94616067917afb7af5555de8a4f9afa75f3bcbc90855005bfb884bf923edfaf2 size=10485760
+payload.tar.gz.enc.part-006 sha256=9c162c9754d8ad0b2a94e5219d2c6876783dd4a3136920cf1e787211d0dad8d6 size=523472
