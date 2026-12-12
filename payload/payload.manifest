@@ -2,14 +2,14 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=7bb0f07d98cc55b243f704ad896494fb4b91f7a7f322ee027ab720baf3d6f761
-archive_size=29225382
+archive_sha256=43ecb32b9e71aa7db08d00eec68e5b927a9b899f5ad72ad930386d093c74f5b9
+archive_size=28738002
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=acc134b8eaea12fd04d99cd83006a75a8d7bdb10d84500d59b391d70be6db424
+encrypted_sha256=a3bfc9166ae1e0306c956eefc9cc0fc8d87cf5a4b8dd68defafe99fe7ace0760
 part_count=3
-created_utc=2026-12-12T22:59:34Z
-source_dir=greecepart2payload
+created_utc=2026-12-12T23:24:53Z
+source_dir=greecepart3payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=ec5d7429c6d6cde0389ed021592961127c4e15ef7ea564e1ca67ce845f67b2fe size=10485760
-payload.tar.gz.enc.part-001 sha256=0b7a61fbc0a82ddadd858776bf3f023d71d9a62bdccdfb0a4114eabd82a76a79 size=10485760
-payload.tar.gz.enc.part-002 sha256=5da6d9db838dd9392094a799b7faa722e18c543099b8411ee3a0430f0d37c139 size=8253888
+payload.tar.gz.enc.part-000 sha256=40f703498472c48f010e8f014caee16d0cb59ec5ffcbaae90cd7a499c8438867 size=10485760
+payload.tar.gz.enc.part-001 sha256=4a3351ea5387bc9b94452cf483ac687ca8f299a764d18b3c9dd63dec93cbb83d size=10485760
+payload.tar.gz.enc.part-002 sha256=cf2628cdfedae5c9e10dd5f801096d0b9beb60e9b45b257dc0bf6c4df7218425 size=7766512
