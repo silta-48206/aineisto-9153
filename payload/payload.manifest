@@ -2,13 +2,14 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=ae657c457490ebf0aa6879f5ad05c0ca8940c59d6a7004e8228bb912e68964f1
-archive_size=14514057
+archive_sha256=b6be42e32a687be5e0abd46a613fca5756c0ea649adb948a263cf9f9a048e942
+archive_size=26296941
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=5442b4257d820d53b2b8ed78114ea9b076e229d55e29f11f6d3bfc7f4dd5583f
-part_count=2
-created_utc=2026-12-14T19:41:16Z
-source_dir=netherlandshookpayload
+encrypted_sha256=60b98ba941a42ab78ae1bfe47843ad20a6abdf2c2f5424c41f61c6d6aa1f9f44
+part_count=3
+created_utc=2026-12-14T21:28:11Z
+source_dir=netherlandspart1payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=3d355e59a9826f1f335c8266fe61cd0c5287811e3ce708582cafd8034648238f size=10485760
-payload.tar.gz.enc.part-001 sha256=77e48e641af7e7698b82f4f8240112baa9eefa080f0d2a2557d6d64a963f8723 size=4028320
+payload.tar.gz.enc.part-000 sha256=99511a11c3f9e4f03660f792a3d368a60783e1d1f991b89a5f74b2817b96aa2d size=10485760
+payload.tar.gz.enc.part-001 sha256=f60a5cfaba7472c53120287b3fa1294ac01cb74cfba28c1c07a90088cdca80e9 size=10485760
+payload.tar.gz.enc.part-002 sha256=00c17b5485085660ea2ad5794c3be4a6f0785f257669b8c7acf3feeb835190c0 size=5325440
