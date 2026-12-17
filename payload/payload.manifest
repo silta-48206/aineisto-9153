@@ -2,13 +2,13 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=efaab42af4f4563548f2b9c6e3b0489cef3f0bf32fea46efd5bea8fe40e97847
-archive_size=16441612
+archive_sha256=bfb2e8015895b38781e42dad8802035496665e7d67747d4718b209809e2e839e
+archive_size=16443243
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=96531312f27a1e882122af254f18b3a78fd83236fb97de39374ddcbbcba23d3e
+encrypted_sha256=ddf312e4997e2ead40abe8b3910e01e19fc27bf8d59ee2291025afbb6cc43024
 part_count=2
-created_utc=2026-12-17T14:24:16Z
+created_utc=2026-12-17T14:36:54Z
 source_dir=turkeypart3payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=e00f79d29a3a3c902b8e3608790062055ffe67f1ea62871eb1bec702e32308aa size=10485760
-payload.tar.gz.enc.part-001 sha256=140863fc08d2907aba9f85aef461ee1b72393306d054ff7beb5d4fa8c7c71d94 size=5955872
+payload.tar.gz.enc.part-000 sha256=dc3f3aec7429e6f140cddb981f8ac1ab53835e9791a1cf0ed39a6e61b3788714 size=10485760
+payload.tar.gz.enc.part-001 sha256=c8f2c3dce0c4a64d1ce6dee932923b25056885d455f0b5ed3a7b7d0ea00d27ae size=5957504
