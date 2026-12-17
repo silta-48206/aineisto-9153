@@ -1,0 +1,14 @@
+# encrypted-public render payload manifest
+# Only hashes and sizes — no content, no password.
+format=1
+archive_file=payload.tar.gz
+archive_sha256=543fee1c1abeeb19824cc3ac570b791bca234c58fdc54e222f5ec2599757e59e
+archive_size=14648605
+encrypted_file=payload.tar.gz.enc
+encrypted_sha256=a3fc40ee7025ba9715ee8394bcf8754629ce52f1805d78c6729da1cbcb3bf75f
+part_count=2
+created_utc=2026-12-17T09:15:56Z
+source_dir=turkeyhookpayload
+# parts:
+payload.tar.gz.enc.part-000 sha256=22faf9e0b08ed730ed1c70de01942faca198669a8cedbc29e3dc3efcce5b437b size=10485760
+payload.tar.gz.enc.part-001 sha256=4e8041e6ea329dafc49833d495779abd1aae67ba9a704fde0fab0286a2ab3ccc size=4162864
