@@ -2,14 +2,13 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=4b6538ff11afb6689b57af9a9ed9e3c36d71e0a0426837e93f6199576434b552
-archive_size=26958922
+archive_sha256=98f2c747dda4782635b834ff4491ca9270524db4ba7ba71f62ba918d4d5246f8
+archive_size=20536633
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=64dad2c3009451963ef18afd316f07ac8afbac7889e15df0219f3dbfee91430e
-part_count=3
-created_utc=2026-12-19T12:37:40Z
-source_dir=romaniapart3payload
+encrypted_sha256=9627ee74f5e6c3e8851ee711f6d8050906a7e6118cd3a6f1367f8509253f2e01
+part_count=2
+created_utc=2026-12-19T13:41:51Z
+source_dir=romaniapart4payload
 # parts:
-payload.tar.gz.enc.part-000 sha256=59122e507d449881903ee414d4d22d851eaa8fbde0ff6d01db184ba6516e5a20 size=10485760
-payload.tar.gz.enc.part-001 sha256=98704523094de97ac6e91ebb25c4ef9b61df143fb237c36ee14d8cda1940363c size=10485760
-payload.tar.gz.enc.part-002 sha256=c69825f322c483541ba25a7332aa694110b135f05e99f0f9d3b8fedd73ad6430 size=5987424
+payload.tar.gz.enc.part-000 sha256=14fe6ad382392b18b5367e0f43d355fd63b8ab5ade8aaced682614f5df8d2ba6 size=10485760
+payload.tar.gz.enc.part-001 sha256=e7166cf4737dbb3f63bbc382cd40ea1855d2fa5fd1931f737e96b24edbba15ea size=10050896
