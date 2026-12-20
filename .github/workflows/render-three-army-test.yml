@@ -57,7 +57,7 @@ jobs:
           mkdir -p segs bundle tmpci
           export TMPDIR=$PWD/tmpci
           npx remotion render src/indexThreeArmyTest.tsx ThreeArmyTest segs/three-army-test.mp4 \
-            --browser-executable="$CHROME_PATH" --gl=angle --concurrency=4 \
+            --browser-executable="$CHROME_PATH" --gl=swiftshader --concurrency=2 \
             --codec=h264 --crf=17 --bundle-cache=false 2>&1 | tee finish-three-army-test.log
           ls -la segs/
           ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,nb_frames -of default=noprint_wrappers=1 segs/three-army-test.mp4
