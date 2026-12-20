@@ -2,12 +2,12 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=17d7b5cc33decbdb8ad338e286cd457497cc9f4472d2a068ee0cf1909d53e0ff
-archive_size=60998
+archive_sha256=b4a56f7e2bdfe2faef4a82c631050ca6ca846513ac9eb61016047478fcf44176
+archive_size=62487
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=9ca07e5b390a67e9b4122afde13a714458f0042fb3716781779d168318942e4f
+encrypted_sha256=2712e3fc6df0c3afc365ad6e2c286197a4a9fe957b56bf783429f0b20ef258ce
 part_count=1
-created_utc=2026-12-20T08:57:15Z
-source_dir=threearmytestpayload
+created_utc=2026-12-20T09:08:27Z
+source_dir=threearmyframepayload
 # parts:
-payload.tar.gz.enc.part-000 sha256=9ca07e5b390a67e9b4122afde13a714458f0042fb3716781779d168318942e4f size=61024
+payload.tar.gz.enc.part-000 sha256=2712e3fc6df0c3afc365ad6e2c286197a4a9fe957b56bf783429f0b20ef258ce size=62512
