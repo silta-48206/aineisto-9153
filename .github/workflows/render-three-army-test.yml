@@ -41,13 +41,10 @@ jobs:
         run: bash unpack.sh payload work
       - name: Pick a Chrome
         run: |
-          if [ -n "$(command -v google-chrome)" ]; then
-            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
-          else
-            curl -sL -o /tmp/chrome.zip https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.38/linux64/chrome-linux64.zip
-            unzip -q /tmp/chrome.zip -d /tmp/chrome
-            echo "CHROME_PATH=/tmp/chrome/chrome-linux64/chrome" >> "$GITHUB_ENV"
-          fi
+          curl -sL -o /tmp/chrome.zip https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.38/linux64/chrome-linux64.zip
+          unzip -q /tmp/chrome.zip -d /tmp/chrome
+          echo "CHROME_PATH=/tmp/chrome/chrome-linux64/chrome" >> "$GITHUB_ENV"
+          /tmp/chrome/chrome-linux64/chrome --version
       - name: Install project deps
         working-directory: work
         run: npm ci --no-audit --no-fund
@@ -57,7 +54,7 @@ jobs:
           mkdir -p segs bundle tmpci
           export TMPDIR=$PWD/tmpci
           npx remotion render src/indexThreeArmyTest.tsx ThreeArmyTest segs/three-army-test.mp4 \
-            --browser-executable="$CHROME_PATH" --gl=swiftshader --concurrency=2 \
+            --browser-executable="$CHROME_PATH" --gl=angle --concurrency=2 \
             --codec=h264 --crf=17 --bundle-cache=false 2>&1 | tee finish-three-army-test.log
           ls -la segs/
           ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,nb_frames -of default=noprint_wrappers=1 segs/three-army-test.mp4
