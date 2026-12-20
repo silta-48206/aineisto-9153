@@ -1,0 +1,72 @@
+name: render-three-army-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "render"
+        required: true
+        default: "render"
+      start:
+        description: "unused"
+        required: false
+        default: "0"
+      end:
+        description: "unused"
+        required: false
+        default: "599"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Check RENDER_KEY secret is set
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+        run: |
+          if [ -z "$RENDER_KEY" ]; then echo "ERROR: RENDER_KEY not set" >&2; exit 1; fi
+          echo "RENDER_KEY present (never printed)."
+      - name: Unpack encrypted payload
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+        run: bash unpack.sh payload work
+      - name: Pick a Chrome
+        run: |
+          if [ -n "$(command -v google-chrome)" ]; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            curl -sL -o /tmp/chrome.zip https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.38/linux64/chrome-linux64.zip
+            unzip -q /tmp/chrome.zip -d /tmp/chrome
+            echo "CHROME_PATH=/tmp/chrome/chrome-linux64/chrome" >> "$GITHUB_ENV"
+          fi
+      - name: Install project deps
+        working-directory: work
+        run: npm ci --no-audit --no-fund
+      - name: Render 20s Three.js army test
+        working-directory: work
+        run: |
+          mkdir -p segs bundle tmpci
+          export TMPDIR=$PWD/tmpci
+          npx remotion render src/indexThreeArmyTest.tsx ThreeArmyTest segs/three-army-test.mp4 \
+            --browser-executable="$CHROME_PATH" --gl=angle --concurrency=4 \
+            --codec=h264 --crf=17 --bundle-cache=false 2>&1 | tee finish-three-army-test.log
+          ls -la segs/
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,nb_frames -of default=noprint_wrappers=1 segs/three-army-test.mp4
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-army-test-segments
+          path: |
+            work/segs/
+            work/finish-three-army-test.log
+          retention-days: 14
+          if-no-files-found: error
