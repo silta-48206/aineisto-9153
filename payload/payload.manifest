@@ -2,13 +2,13 @@
 # Only hashes and sizes — no content, no password.
 format=1
 archive_file=payload.tar.gz
-archive_sha256=f8b52e21d617f9fcca43077620e98d80bb7ce6b7ed0c3beb37f804ae868a4b1e
-archive_size=15054641
+archive_sha256=cb31d2c03528fddc6925d659130ffafecc15e4149ad662d8a07780922f4c6ae9
+archive_size=15054623
 encrypted_file=payload.tar.gz.enc
-encrypted_sha256=6b1881f4e14beb94215dac288ad86894e98ce65924e78088998425f473bd5501
+encrypted_sha256=62b60d01b1b68fd01c29ab4916501b289bd1341054787f70b963da0212798c28
 part_count=2
-created_utc=2026-12-21T10:17:19Z
+created_utc=2026-12-21T10:40:54Z
 source_dir=germanyhookpayload
 # parts:
-payload.tar.gz.enc.part-000 sha256=857f534a9098d3b185843183a3938a862bd98d4a5e482259c7dd31462570bf22 size=10485760
-payload.tar.gz.enc.part-001 sha256=cd05d0dcec8aa6febbcf7935f812892e8f5c32ccbb476043d8e07eff359a5a27 size=4568912
+payload.tar.gz.enc.part-000 sha256=bbe22cfd06438e9284fa4fadc4cda1ef95c2917d72dd1d1ed9384ecd680b8ec6 size=10485760
+payload.tar.gz.enc.part-001 sha256=e1e786190d8272ea3bf1fda7de48bdb10a0d8efa4e1d3161949d7cf24e723ffc size=4568880
