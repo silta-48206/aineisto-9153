@@ -53,7 +53,7 @@ jobs:
       - name: Unpack encrypted payload
         env:
           RENDER_KEY: ${{ secrets.RENDER_KEY }}
-        run: bash unpack.sh payload work
+        run: bash unpack.sh payload-germany-hook work
 
       - name: Pick a Chrome
         run: |

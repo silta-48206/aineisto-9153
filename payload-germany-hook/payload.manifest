@@ -1,0 +1,14 @@
+# encrypted-public render payload manifest
+# Only hashes and sizes — no content, no password.
+format=1
+archive_file=payload.tar.gz
+archive_sha256=c38426ff5c504e30e26f59759bf84e3f00b86a8f2c1867e4df2f07dc1ea35e93
+archive_size=14758117
+encrypted_file=payload.tar.gz.enc
+encrypted_sha256=e2368dd7381697adb3c03ddb3afb26a4c922908928b742c3e76d447c7751ca29
+part_count=2
+created_utc=2026-12-22T10:23:43Z
+source_dir=germanyhookpayload
+# parts:
+payload.tar.gz.enc.part-000 sha256=3c22a22c353133f6a4bfe9ca5c5d23bb9ba13bbe846865c505d97f91ea2455cb size=10485760
+payload.tar.gz.enc.part-001 sha256=169634ffa1c9cb313bb1a0f82eb75a0226574bd4afa1932d3700d159bda7a4a1 size=4272384
